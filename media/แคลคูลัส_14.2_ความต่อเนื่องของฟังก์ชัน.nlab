@@ -1,0 +1,759 @@
+{
+ "format": "nlab",
+ "version": 1,
+ "id": "m6-ch14-14.2",
+ "title": "14.2 ความต่อเนื่องของฟังก์ชัน",
+ "subject": "คณิตศาสตร์เพิ่มเติม ม.6 บทที่ 14 แคลคูลัสเบื้องต้น",
+ "author": "นายศาสตราวุฒิ อาชนะชัย",
+ "scenes": [
+  {
+   "ref": "ปัญหานำ 14.2.1",
+   "title": "กราฟแบบไหนลากได้โดยไม่ยกดินสอ",
+   "nav": "กราฟสี่แบบที่ x = 2",
+   "intro": "เลือกรูป แล้วเลื่อนจุดเข้าหา $x=2$ จากทางซ้ายและทางขวา สังเกตว่า $f(x)$ เข้าใกล้ค่าใด แล้วเทียบกับ $f(2)$",
+   "view": {
+    "xmin": -0.6,
+    "xmax": 4.6,
+    "ymin": -0.6,
+    "ymax": 6.4
+   },
+   "params": [
+    {
+     "name": "fig",
+     "type": "choice",
+     "label": "เลือกรูป",
+     "value": 1,
+     "options": [
+      {
+       "label": "รูป (1)",
+       "value": 1
+      },
+      {
+       "label": "รูป (2)",
+       "value": 2
+      },
+      {
+       "label": "รูป (3)",
+       "value": 3
+      },
+      {
+       "label": "รูป (4)",
+       "value": 4
+      }
+     ]
+    },
+    {
+     "name": "u",
+     "label": "ตำแหน่ง $x$",
+     "min": 0,
+     "max": 4,
+     "step": 0.01,
+     "value": 0.5,
+     "target": 2,
+     "playFrom": 0.5
+    }
+   ],
+   "funcs": {
+    "g": "x^2/4+1",
+    "fv": "if(fig==1,3,if(fig==2,3.5,if(fig==3,2,0/0)))",
+    "f": "if(x==2,fv(0),if(fig==1&&x>2,g(x)+1,g(x)))"
+   },
+   "objects": [
+    {
+     "type": "vline",
+     "x": 2,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "g(x)",
+     "to": 2
+    },
+    {
+     "type": "curve",
+     "y": "g(x)+if(fig==1,1,0)",
+     "from": 2
+    },
+    {
+     "type": "guide",
+     "x": "u",
+     "y": "f(u)",
+     "color": "blue"
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": 2,
+     "fill": "open",
+     "show": "fig!=3"
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": "fv(0)",
+     "show": "fig!=4"
+    },
+    {
+     "type": "point",
+     "x": "u",
+     "y": "f(u)",
+     "color": "blue",
+     "label": "$({{u:2}}, {{f(u):3}})$",
+     "pos": "br",
+     "labelColor": "blue",
+     "show": "u!=2"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "$f(x)$ ที่ตำแหน่งของจุด",
+     "value": "f(u)",
+     "digits": 4
+    },
+    {
+     "label": "$\\displaystyle\\lim_{x\\to2^{-}}f(x)$",
+     "value": "2"
+    },
+    {
+     "label": "$\\displaystyle\\lim_{x\\to2^{+}}f(x)$",
+     "value": "if(fig==1,3,2)"
+    },
+    {
+     "label": "$f(2)$",
+     "value": "fv(0)"
+    }
+   ],
+   "checksTitle": "เงื่อนไขของความต่อเนื่องที่ $x=2$",
+   "checks": [
+    {
+     "text": "$f(2)$ หาค่าได้",
+     "ok": "fig!=4"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to2}f(x)$ มีค่า",
+     "ok": "fig!=1"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to2}f(x)=f(2)$",
+     "ok": "fig==3"
+    }
+   ],
+   "notes": [
+    {
+     "show": "fig==1",
+     "kind": "bad",
+     "text": "ลิมิตซ้ายเป็น $2$ แต่ลิมิตขวาเป็น $3$ ลิมิตจึงไม่มีค่า กราฟกระโดด ต้องยกดินสอ"
+    },
+    {
+     "show": "fig==2",
+     "kind": "bad",
+     "text": "ลิมิตมีค่าเป็น $2$ แต่ $f(2)=3.5$ จุดของ $f(2)$ หลุดจากเส้นกราฟ ต้องยกดินสอ"
+    },
+    {
+     "show": "fig==3",
+     "kind": "good",
+     "text": "ครบทั้งสามข้อ $f$ **ต่อเนื่อง**ที่ $x=2$ ลากผ่านได้โดยไม่ยกดินสอ"
+    },
+    {
+     "show": "fig==4",
+     "kind": "bad",
+     "text": "ลิมิตมีค่าเป็น $2$ แต่ $f(2)$ หาค่าไม่ได้ กราฟมีรู ต้องยกดินสอ"
+    }
+   ]
+  },
+  {
+   "ref": "ตัวอย่างที่ 14.2.2",
+   "title": "ฟังก์ชันตรรกยะไม่ต่อเนื่องที่ใด",
+   "nav": "ฟังก์ชันตรรกยะ",
+   "intro": "เลื่อนจุด $a$ ไปตามแกน $X$ แล้วสังเกตว่าที่ใดกราฟขาด ลองซูมเข้าใกล้ $x=3$ เพื่อดูรูบนกราฟ",
+   "given": "f(x)=\\dfrac{x^{2}-9}{x^{2}-5x+6}",
+   "view": {
+    "xmin": -4,
+    "xmax": 8,
+    "ymin": -12,
+    "ymax": 16
+   },
+   "params": [
+    {
+     "name": "a",
+     "label": "ค่า $a$",
+     "min": -3,
+     "max": 7,
+     "step": 0.05,
+     "value": 0
+    }
+   ],
+   "funcs": {
+    "f": "(x^2-9)/(x^2-5x+6)",
+    "q": "x^2-5x+6"
+   },
+   "objects": [
+    {
+     "type": "vline",
+     "x": 2,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "f(x)",
+     "to": 2
+    },
+    {
+     "type": "curve",
+     "y": "f(x)",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "type": "curve",
+     "y": "f(x)",
+     "from": 3
+    },
+    {
+     "type": "point",
+     "x": 3,
+     "y": 6,
+     "fill": "open",
+     "label": "$(3, 6)$",
+     "pos": "tr"
+    },
+    {
+     "type": "guide",
+     "x": "a",
+     "y": "f(a)",
+     "color": "blue"
+    },
+    {
+     "type": "point",
+     "x": "a",
+     "y": "f(a)",
+     "color": "blue",
+     "label": "$(a, f(a))$",
+     "pos": "bl",
+     "labelColor": "blue"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "ตัวส่วน $a^{2}-5a+6$",
+     "value": "q(a)",
+     "digits": 4
+    },
+    {
+     "label": "$f(a)$",
+     "value": "f(a)",
+     "digits": 4
+    }
+   ],
+   "checksTitle": "ตรวจที่ $x=a$",
+   "checks": [
+    {
+     "text": "ตัวส่วนไม่เป็นศูนย์ $f(a)$ จึงหาค่าได้",
+     "ok": "q(a)!=0"
+    }
+   ],
+   "notes": [
+    {
+     "show": "q(a)!=0",
+     "kind": "good",
+     "text": "$f$ ต่อเนื่องที่ $x={{a:2}}$ เพราะเป็นฟังก์ชันตรรกยะที่ตัวส่วนไม่เป็นศูนย์"
+    },
+    {
+     "show": "a==2",
+     "kind": "bad",
+     "text": "ที่ $x=2$ ตัวส่วนเป็นศูนย์ $f(2)$ หาค่าไม่ได้ และกราฟพุ่งขึ้นลงอย่างไม่มีขอบเขต $f$ จึงไม่ต่อเนื่องที่ $x=2$"
+    },
+    {
+     "show": "a==3",
+     "kind": "bad",
+     "text": "ที่ $x=3$ ตัวส่วนเป็นศูนย์ $f(3)$ หาค่าไม่ได้ แม้ลิมิตมีค่าเป็น $6$ กราฟจึงมีรูที่ $(3,6)$ และ $f$ ไม่ต่อเนื่องที่ $x=3$"
+    }
+   ]
+  },
+  {
+   "ref": "ตัวอย่างที่ 14.2.3",
+   "title": "หาค่า $k$ ที่ทำให้ $f$ ต่อเนื่อง",
+   "nav": "หาค่า k อุดรูของกราฟ",
+   "intro": "เลื่อนค่า $k$ เพื่อย้ายจุด $(2,k)$ ขึ้นลง ค่า $k$ ใดทำให้จุดนี้อุดรูของกราฟพอดี",
+   "given": "f(x)=\\begin{cases}\\dfrac{x^{2}-x-2}{x-2}, & x\\neq2\\\\[6pt] k, & x=2\\end{cases}",
+   "equal": true,
+   "view": {
+    "xmin": -2.5,
+    "xmax": 6.5,
+    "ymin": -1.5,
+    "ymax": 6.5
+   },
+   "params": [
+    {
+     "name": "k",
+     "label": "ค่า $k$",
+     "min": -1,
+     "max": 6,
+     "step": 0.1,
+     "value": 1,
+     "target": 3,
+     "reach": true
+    }
+   ],
+   "funcs": {
+    "g": "(x^2-x-2)/(x-2)"
+   },
+   "objects": [
+    {
+     "type": "vline",
+     "x": 2,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "g(x)",
+     "to": 2
+    },
+    {
+     "type": "curve",
+     "y": "g(x)",
+     "from": 2
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": 3,
+     "fill": "open",
+     "show": "k!=3"
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": "k",
+     "color": "red",
+     "label": "$(2, {{k:1}})$",
+     "pos": "r",
+     "labelColor": "red"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "$\\displaystyle\\lim_{x\\to2}f(x)=\\lim_{x\\to2}(x+1)$",
+     "value": "3"
+    },
+    {
+     "label": "$f(2)=k$",
+     "value": "k",
+     "digits": 1
+    }
+   ],
+   "checksTitle": "เงื่อนไขของความต่อเนื่องที่ $x=2$",
+   "checks": [
+    {
+     "text": "$f(2)$ หาค่าได้",
+     "ok": "1"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to2}f(x)$ มีค่า",
+     "ok": "1"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to2}f(x)=f(2)$",
+     "ok": "k==3"
+    }
+   ],
+   "notes": [
+    {
+     "show": "k==3",
+     "kind": "good",
+     "text": "เมื่อ $k=3$ จุด $(2,3)$ อุดรูพอดี $f$ ต่อเนื่องที่ $x=2$"
+    },
+    {
+     "show": "k!=3",
+     "kind": "bad",
+     "text": "จุด $(2,k)$ ยังไม่อยู่บนเส้นกราฟ $f$ ไม่ต่อเนื่องที่ $x=2$"
+    }
+   ]
+  },
+  {
+   "ref": "ตัวอย่างที่ 14.2.4",
+   "title": "ปรับ $a$ และ $b$ ให้กราฟสองท่อนมาต่อกัน",
+   "nav": "หาค่า a และ b",
+   "intro": "เลื่อนค่า $a$ และ $b$ ให้ปลายกราฟทั้งสองท่อนมาบรรจบที่จุด $(1,5)$",
+   "given": "f(x)=\\begin{cases}x^{2}+ax, & x<1\\\\ 5, & x=1\\\\ bx-1, & x>1\\end{cases}",
+   "view": {
+    "xmin": -3.5,
+    "xmax": 4.5,
+    "ymin": -5,
+    "ymax": 13
+   },
+   "params": [
+    {
+     "name": "a",
+     "label": "ค่า $a$",
+     "min": -2,
+     "max": 8,
+     "step": 0.5,
+     "value": 1
+    },
+    {
+     "name": "b",
+     "label": "ค่า $b$",
+     "min": 0,
+     "max": 10,
+     "step": 0.5,
+     "value": 3
+    }
+   ],
+   "objects": [
+    {
+     "type": "vline",
+     "x": 1,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "x^2+a*x",
+     "to": 1,
+     "color": "blue"
+    },
+    {
+     "type": "curve",
+     "y": "b*x-1",
+     "from": 1,
+     "color": "green"
+    },
+    {
+     "type": "point",
+     "x": 1,
+     "y": "1+a",
+     "fill": "open",
+     "color": "blue",
+     "show": "a!=4"
+    },
+    {
+     "type": "point",
+     "x": 1,
+     "y": "b-1",
+     "fill": "open",
+     "color": "green",
+     "show": "b!=6"
+    },
+    {
+     "type": "point",
+     "x": 1,
+     "y": 5,
+     "color": "red",
+     "label": "$(1, 5)$",
+     "pos": "l",
+     "labelColor": "red"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "ลิมิตซ้าย $\\displaystyle\\lim_{x\\to1^{-}}(x^{2}+ax)=1+a$",
+     "value": "1+a",
+     "digits": 1
+    },
+    {
+     "label": "ลิมิตขวา $\\displaystyle\\lim_{x\\to1^{+}}(bx-1)=b-1$",
+     "value": "b-1",
+     "digits": 1
+    },
+    {
+     "label": "$f(1)$",
+     "value": "5"
+    },
+    {
+     "label": "$a+b$",
+     "value": "a+b",
+     "digits": 1
+    }
+   ],
+   "checksTitle": "เงื่อนไขที่ต้องเป็นจริงทั้งสองข้อ",
+   "checks": [
+    {
+     "text": "ลิมิตซ้าย $=f(1)$ นั่นคือ $1+a=5$",
+     "ok": "a==4"
+    },
+    {
+     "text": "ลิมิตขวา $=f(1)$ นั่นคือ $b-1=5$",
+     "ok": "b==6"
+    }
+   ],
+   "notes": [
+    {
+     "show": "a==4&&b==6",
+     "kind": "good",
+     "text": "กราฟต่อกันที่ $(1,5)$ เมื่อ $a=4$ และ $b=6$ ดังนั้น $a+b=10$"
+    }
+   ]
+  },
+  {
+   "ref": "ตัวอย่างที่ 14.2.5",
+   "title": "ความต่อเนื่องบนช่วง",
+   "nav": "ความต่อเนื่องบนช่วง",
+   "intro": "เลือกช่วง แล้วดูส่วนของกราฟที่เน้นเส้นหนา ที่ปลายช่วงให้ตรวจลิมิตด้านเดียวจากด้านในของช่วง",
+   "given": "f(x)=\\begin{cases}x^{2}-1, & x<2\\\\ 2x+1, & x\\geq2\\end{cases}",
+   "view": {
+    "xmin": -2,
+    "xmax": 6,
+    "ymin": -3,
+    "ymax": 12
+   },
+   "params": [
+    {
+     "name": "iv",
+     "type": "choice",
+     "label": "เลือกช่วง",
+     "value": 1,
+     "options": [
+      {
+       "label": "ช่วง $[0,2]$",
+       "value": 1
+      },
+      {
+       "label": "ช่วง $[2,4]$",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "objects": [
+    {
+     "type": "vline",
+     "x": 2,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "x^2-1",
+     "to": 2,
+     "color": "gray",
+     "width": 2
+    },
+    {
+     "type": "curve",
+     "y": "2x+1",
+     "from": 2,
+     "color": "gray",
+     "width": 2
+    },
+    {
+     "type": "curve",
+     "y": "x^2-1",
+     "from": 0,
+     "to": 2,
+     "width": 5,
+     "show": "iv==1"
+    },
+    {
+     "type": "curve",
+     "y": "2x+1",
+     "from": 2,
+     "to": 4,
+     "width": 5,
+     "show": "iv==2"
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": 3,
+     "fill": "open",
+     "label": "$(2, 3)$",
+     "pos": "br"
+    },
+    {
+     "type": "point",
+     "x": 2,
+     "y": 5,
+     "label": "$(2, 5)$",
+     "pos": "tl"
+    },
+    {
+     "type": "point",
+     "x": 0,
+     "y": -1,
+     "show": "iv==1",
+     "label": "$(0, -1)$",
+     "pos": "br"
+    },
+    {
+     "type": "point",
+     "x": 4,
+     "y": 9,
+     "show": "iv==2",
+     "label": "$(4, 9)$",
+     "pos": "br"
+    }
+   ],
+   "checksTitle": "ตรวจความต่อเนื่องบนช่วงที่เลือก",
+   "checks": [
+    {
+     "show": "iv==1",
+     "text": "$f$ ต่อเนื่องบน $(0,2)$ เพราะเป็นพหุนาม $x^{2}-1$",
+     "ok": "1"
+    },
+    {
+     "show": "iv==1",
+     "text": "ปลายซ้าย $\\displaystyle\\lim_{x\\to0^{+}}f(x)=-1=f(0)$",
+     "ok": "1"
+    },
+    {
+     "show": "iv==1",
+     "text": "ปลายขวา $\\displaystyle\\lim_{x\\to2^{-}}f(x)=3$ แต่ $f(2)=5$",
+     "ok": "0"
+    },
+    {
+     "show": "iv==2",
+     "text": "$f$ ต่อเนื่องบน $(2,4)$ เพราะเป็นพหุนาม $2x+1$",
+     "ok": "1"
+    },
+    {
+     "show": "iv==2",
+     "text": "ปลายซ้าย $\\displaystyle\\lim_{x\\to2^{+}}f(x)=5=f(2)$",
+     "ok": "1"
+    },
+    {
+     "show": "iv==2",
+     "text": "ปลายขวา $\\displaystyle\\lim_{x\\to4^{-}}f(x)=9=f(4)$",
+     "ok": "1"
+    }
+   ],
+   "notes": [
+    {
+     "show": "iv==1",
+     "kind": "bad",
+     "text": "$f$ **ไม่ต่อเนื่อง**บนช่วง $[0,2]$ เพราะที่ปลายขวา ลิมิตซ้ายไม่เท่ากับ $f(2)$"
+    },
+    {
+     "show": "iv==2",
+     "kind": "good",
+     "text": "$f$ **ต่อเนื่อง**บนช่วง $[2,4]$"
+    }
+   ]
+  },
+  {
+   "ref": "ตามหาที่ผิด 14.2",
+   "title": "ลิมิตซ้ายเท่ากับลิมิตขวา แล้วต่อเนื่องเสมอหรือไม่",
+   "nav": "ตามหาที่ผิด",
+   "intro": "เลื่อนจุดเข้าหา $x=1$ จากทั้งสองด้าน แล้วเทียบค่าที่ $f(x)$ เข้าใกล้กับ $f(1)$",
+   "given": "f(x)=\\begin{cases}x+2, & x<1\\\\ 4, & x=1\\\\ x^{2}+2, & x>1\\end{cases}",
+   "equal": true,
+   "view": {
+    "xmin": -2.5,
+    "xmax": 4.5,
+    "ymin": -0.8,
+    "ymax": 6.8
+   },
+   "params": [
+    {
+     "name": "u",
+     "label": "ตำแหน่ง $x$",
+     "min": -1,
+     "max": 3,
+     "step": 0.01,
+     "value": 0.4,
+     "target": 1,
+     "playFrom": 0.4
+    }
+   ],
+   "funcs": {
+    "f": "if(x==1,4,if(x<1,x+2,x^2+2))"
+   },
+   "objects": [
+    {
+     "type": "vline",
+     "x": 1,
+     "dash": true,
+     "color": "gray",
+     "width": 1.4
+    },
+    {
+     "type": "curve",
+     "y": "x+2",
+     "to": 1
+    },
+    {
+     "type": "curve",
+     "y": "x^2+2",
+     "from": 1
+    },
+    {
+     "type": "guide",
+     "x": "u",
+     "y": "f(u)",
+     "color": "blue"
+    },
+    {
+     "type": "point",
+     "x": 1,
+     "y": 3,
+     "fill": "open"
+    },
+    {
+     "type": "point",
+     "x": 1,
+     "y": 4,
+     "label": "$(1, 4)$",
+     "pos": "tl"
+    },
+    {
+     "type": "point",
+     "x": "u",
+     "y": "f(u)",
+     "color": "blue",
+     "label": "$({{u:2}}, {{f(u):3}})$",
+     "pos": "br",
+     "labelColor": "blue",
+     "show": "u!=1"
+    }
+   ],
+   "readouts": [
+    {
+     "label": "$f(x)$ ที่ตำแหน่งของจุด",
+     "value": "f(u)",
+     "digits": 4
+    },
+    {
+     "label": "$\\displaystyle\\lim_{x\\to1^{-}}f(x)$",
+     "value": "3"
+    },
+    {
+     "label": "$\\displaystyle\\lim_{x\\to1^{+}}f(x)$",
+     "value": "3"
+    },
+    {
+     "label": "$f(1)$",
+     "value": "4"
+    }
+   ],
+   "checksTitle": "เงื่อนไขของความต่อเนื่องที่ $x=1$",
+   "checks": [
+    {
+     "text": "$f(1)$ หาค่าได้",
+     "ok": "1"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to1}f(x)$ มีค่า",
+     "ok": "1"
+    },
+    {
+     "text": "$\\displaystyle\\lim_{x\\to1}f(x)=f(1)$",
+     "ok": "0"
+    }
+   ],
+   "notes": [
+    {
+     "kind": "bad",
+     "text": "ลิมิตซ้ายเท่ากับลิมิตขวาบอกได้เพียงว่าลิมิตมีค่า ต้องตรวจต่อว่าลิมิตเท่ากับ $f(1)$ หรือไม่"
+    }
+   ]
+  }
+ ]
+}

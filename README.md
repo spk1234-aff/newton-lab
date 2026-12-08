@@ -1,2 +1,7 @@
-# newton-lab
-Newton Lab - interactive math media viewer (.nlab)
+# Newton Lab
+
+สื่อโต้ตอบคณิตศาสตร์ — แอปตัวเปิดไฟล์สื่อ `.nlab`
+
+เปิดแอป: https://spk1234-aff.github.io/newton-lab/
+
+พัฒนาระบบโดย นายศาสตราวุฒิ อาชนะชัย
