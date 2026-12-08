@@ -108,7 +108,7 @@
    ],
    "readouts": [
     {
-     "label": "$f(x)$ ที่ตำแหน่งของจุด",
+     "label": "$f(x)$ ที่จุด",
      "value": "f(u)",
      "digits": 4
     },
@@ -716,7 +716,7 @@
    ],
    "readouts": [
     {
-     "label": "$f(x)$ ที่ตำแหน่งของจุด",
+     "label": "$f(x)$ ที่จุด",
      "value": "f(u)",
      "digits": 4
     },
