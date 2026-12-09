@@ -8,122 +8,18 @@
  "scenes": [
   {
    "ref": "ปัญหานำ 14.3.1",
-   "title": "ลูกบอลตกเร็วเพียงใดขณะ $t=2$",
-   "nav": "ความเร็วเฉลี่ยของลูกบอล",
-   "intro": "กด ▶ ที่เวลา $t$ เพื่อปล่อยลูกบอล แล้วเลื่อน $h$ เข้าใกล้ $0$ ความชันของ $PQ$ คือความเร็วเฉลี่ยในช่วงเวลานั้น",
-   "given": "s(t)=5t^{2},\\qquad P(2,\\,20)",
+   "title": "กล้องตรวจจับความเร็ววัดความเร็วอย่างไร",
+   "nav": "กล้องตรวจจับความเร็ว",
+   "intro": "กด ▶ ให้รถออกตัว กด ❚❚ เพื่อหยุดดูเวลาและตำแหน่ง กล้องบันทึกเวลาที่รถผ่านเส้น $P$ และเส้น $Q$ แล้วคำนวณ $\\dfrac{\\Delta s}{\\Delta t}$ ลองเลื่อน $h$ ให้เส้น $Q$ เข้าใกล้เส้น $P$",
+   "given": "s(t)=5t^{2}",
    "var": "t",
-   "equal": false,
-   "view": {
-    "xmin": -0.5,
-    "xmax": 4.5,
-    "ymin": -8,
-    "ymax": 92
-   },
+   "nograph": true,
    "consts": {
     "a": 2
    },
    "funcs": {
     "f": "5t^2"
    },
-   "params": [
-    {
-     "name": "T",
-     "label": "เวลา $t$ (วินาที)",
-     "min": 0,
-     "max": 4,
-     "step": 0.05,
-     "value": 4,
-     "anim": "linear",
-     "duration": 4,
-     "digits": 2
-    },
-    {
-     "name": "h",
-     "label": "$h$",
-     "min": -1.5,
-     "max": 1.5,
-     "step": 0.01,
-     "value": 1,
-     "target": 0,
-     "digits": 2
-    },
-    {
-     "name": "tan",
-     "type": "toggle",
-     "label": "เส้นสัมผัส",
-     "value": 0
-    },
-    {
-     "name": "tb",
-     "type": "toggle",
-     "label": "ตารางค่า",
-     "value": 0
-    }
-   ],
-   "objects": [
-    {
-     "type": "guide",
-     "x": "T",
-     "y": "f(T)",
-     "color": "gold"
-    },
-    {
-     "type": "point",
-     "x": "T",
-     "y": "f(T)",
-     "color": "gold",
-     "r": 7
-    },
-    {
-     "type": "curve",
-     "y": "f(x)",
-     "from": 0
-    },
-    {
-     "type": "line",
-     "p": [
-      "a",
-      "f(a)"
-     ],
-     "slope": "d_f(a)",
-     "dash": true,
-     "color": "gold",
-     "show": "tan"
-    },
-    {
-     "type": "line",
-     "p": [
-      "a",
-      "f(a)"
-     ],
-     "q": [
-      "a+h",
-      "f(a+h)"
-     ],
-     "color": "blue",
-     "show": "h!=0"
-    },
-    {
-     "type": "point",
-     "x": "a+h",
-     "y": "f(a+h)",
-     "color": "blue",
-     "label": "$Q$",
-     "pos": "br",
-     "labelColor": "blue",
-     "show": "h!=0"
-    },
-    {
-     "type": "point",
-     "x": "a",
-     "y": "f(a)",
-     "color": "red",
-     "label": "$P$",
-     "pos": "tl",
-     "labelColor": "red"
-    }
-   ],
    "edit": {
     "funcs": [
      {
@@ -137,62 +33,91 @@
       "tex": "t_P"
      }
     ],
-    "domain": true
+    "domain": false
    },
-   "readouts": [
+   "params": [
     {
-     "label": "$\\dfrac{s({{a:2}}+h)-s({{a:2}})}{h}$",
-     "value": "(f(a+h)-f(a))/h",
-     "digits": 4,
-     "unit": "ม./วินาที"
+     "name": "T",
+     "label": "เวลา $t$ (วินาที)",
+     "min": 0,
+     "max": 3.3,
+     "step": 0.01,
+     "value": 0,
+     "anim": "linear",
+     "duration": 5,
+     "digits": 2
     },
     {
-     "label": "ความชันเส้นสัมผัส",
-     "value": "d_f(a)",
-     "digits": 4,
-     "unit": "ม./วินาที",
-     "show": "tan"
-    }
-   ],
-   "notes": [
-    {
-     "show": "h==0",
-     "text": "เมื่อ $h=0$ ได้ $\\dfrac{0}{0}$ หาค่าไม่ได้ จึงต้องใช้ลิมิต"
+     "name": "h",
+     "label": "เวลาจากเส้น $P$ ถึงเส้น $Q$",
+     "min": 0.01,
+     "max": 1,
+     "step": 0.01,
+     "value": 1,
+     "digits": 2
     },
     {
-     "show": "h!=0&&abs(h)<=0.02",
-     "kind": "good",
-     "text": "เมื่อ $h\\to0$ ค่าเข้าใกล้ ${{d_f(a):3}}$ ม./วินาที"
+     "name": "tb",
+     "type": "toggle",
+     "label": "ตารางค่า",
+     "value": 0
     }
    ],
-   "axis": {
-    "x": "t",
-    "y": "s"
-   },
    "sim": {
-    "type": "ball",
+    "type": "car",
     "T": "T",
     "a": "a",
     "b": "a+h",
-    "tmax": 4,
-    "captions": [
-     "ระยะที่ตก ${{f(T):1}}$ ม.",
-     {
-      "show": "h!=0",
-      "text": "$\\Delta s={{f(a+h)-f(a):2}}$ ม. ใน ${{abs(h):2}}$ วินาที"
-     }
-    ]
+    "tmax": 3.3
    },
+   "readouts": [
+    {
+     "label": "ผ่านเส้น $P$",
+     "text": "$t={{a:3}}$\n$s={{f(a):3}}$",
+     "show": "T>=a"
+    },
+    {
+     "label": "ผ่านเส้น $Q$",
+     "text": "$t={{a+h:3}}$\n$s={{f(a+h):3}}$",
+     "show": "T>=a+h"
+    },
+    {
+     "label": "$\\Delta t$",
+     "value": "h",
+     "digits": 3,
+     "unit": "วินาที",
+     "show": "T>=a+h"
+    },
+    {
+     "label": "$\\Delta s$",
+     "value": "f(a+h)-f(a)",
+     "digits": 4,
+     "unit": "เมตร",
+     "show": "T>=a+h"
+    },
+    {
+     "label": "$\\dfrac{\\Delta s}{\\Delta t}$",
+     "value": "(f(a+h)-f(a))/h",
+     "digits": 4,
+     "unit": "ม./วินาที",
+     "show": "T>=a+h"
+    }
+   ],
    "table": {
     "show": "tb",
     "cols": [
      {
-      "label": "$h$",
+      "label": "$\\Delta t$",
       "value": "h",
       "digits": 3
      },
      {
-      "label": "$\\dfrac{s({{a}}+h)-s({{a}})}{h}$",
+      "label": "$\\Delta s$",
+      "value": "f(a+h)-f(a)",
+      "digits": 6
+     },
+     {
+      "label": "$\\dfrac{\\Delta s}{\\Delta t}$",
       "value": "(f(a+h)-f(a))/h",
       "digits": 4
      }
@@ -209,21 +134,20 @@
      },
      {
       "h": 0.001
-     },
-     {
-      "h": -0.001
-     },
-     {
-      "h": -0.01
-     },
-     {
-      "h": -0.1
-     },
-     {
-      "h": -1
      }
     ]
-   }
+   },
+   "notes": [
+    {
+     "show": "T<a",
+     "text": "กด ▶ ให้รถวิ่งผ่านเส้น $P$ และ $Q$"
+    },
+    {
+     "show": "ex&&T>=a+h&&h<=0.02",
+     "kind": "good",
+     "text": "เมื่อเส้น $Q$ อยู่ใกล้เส้น $P$ มาก ความเร็วที่วัดได้เข้าใกล้ $20$ เมตรต่อวินาที คือความเร็วขณะ $t=2$"
+    }
+   ]
   },
   {
    "ref": "กิจกรรมที่ 14.3.2 (ตอนที่ 1)",
