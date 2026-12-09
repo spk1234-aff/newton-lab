@@ -10,27 +10,20 @@
    "ref": "ปัญหานำ 14.3.1",
    "title": "กล้องตรวจจับความเร็ววัดความเร็วอย่างไร",
    "nav": "กล้องตรวจจับความเร็ว",
-   "intro": "กด ▶ ให้รถออกตัว กด ❚❚ เพื่อหยุดดูเวลาและตำแหน่ง กล้องบันทึกเวลาที่รถผ่านเส้น $P$ และเส้น $Q$ แล้วคำนวณ $\\dfrac{\\Delta s}{\\Delta t}$ ลองเลื่อน $h$ ให้เส้น $Q$ เข้าใกล้เส้น $P$",
+   "intro": "เลือกตำแหน่งเส้น $P$ และเส้น $Q$ (ระยะ $s$ จากจุดเริ่ม) กด ▶ ให้รถออกตัว กด ❚❚ เพื่อหยุดดูเวลาและตำแหน่ง กล้องบันทึกเวลาที่รถผ่านแต่ละเส้น แล้วคำนวณ $\\dfrac{\\Delta s}{\\Delta t}$ ลองเลื่อนเส้น $Q$ เข้าใกล้เส้น $P$",
    "given": "s(t)=5t^{2}",
    "var": "t",
    "nograph": true,
-   "consts": {
-    "a": 2
-   },
    "funcs": {
-    "f": "5t^2"
+    "f": "5t^2",
+    "tp": "i_f(sP)+0*t",
+    "tq": "i_f(sQ)+0*t"
    },
    "edit": {
     "funcs": [
      {
       "name": "f",
       "tex": "s(t)"
-     }
-    ],
-    "consts": [
-     {
-      "name": "a",
-      "tex": "t_P"
      }
     ],
     "domain": false
@@ -54,13 +47,22 @@
      "value": 0
     },
     {
-     "name": "h",
-     "label": "เวลาจากเส้น $P$ ถึงเส้น $Q$",
-     "min": 0.01,
-     "max": 1,
-     "step": 0.01,
-     "value": 1,
-     "digits": 2
+     "name": "sP",
+     "label": "เส้น $P$ อยู่ที่ $s$ (เมตร)",
+     "min": 5,
+     "max": 50,
+     "step": 0.5,
+     "value": 20,
+     "digits": 1
+    },
+    {
+     "name": "sQ",
+     "label": "เส้น $Q$ อยู่ที่ $s$ (เมตร)",
+     "min": 5,
+     "max": 54,
+     "step": 0.1,
+     "value": 45,
+     "digits": 1
     },
     {
      "name": "tb",
@@ -72,63 +74,74 @@
    "sim": {
     "type": "car",
     "T": "T",
-    "a": "a",
-    "b": "a+h",
+    "a": "tp(0)",
+    "b": "tq(0)",
     "tmax": 3.3
    },
    "readouts": [
     {
      "label": "ผ่านเส้น $P$",
-     "text": "$t={{a:3}}$\n$s={{f(a):3}}$",
-     "show": "T>=a"
+     "text": "$t={{tp(0):3}}$\n$s={{sP:2}}$",
+     "show": "sQ>sP&&T>=tp(0)"
     },
     {
      "label": "ผ่านเส้น $Q$",
-     "text": "$t={{a+h:3}}$\n$s={{f(a+h):3}}$",
-     "show": "T>=a+h"
+     "text": "$t={{tq(0):3}}$\n$s={{sQ:2}}$",
+     "show": "sQ>sP&&T>=tq(0)"
     },
     {
      "label": "$\\Delta t$",
-     "value": "h",
+     "value": "tq(0)-tp(0)",
      "digits": 3,
      "unit": "วินาที",
-     "show": "T>=a+h"
+     "show": "sQ>sP&&T>=tq(0)"
     },
     {
      "label": "$\\Delta s$",
-     "value": "f(a+h)-f(a)",
-     "digits": 4,
+     "value": "sQ-sP",
+     "digits": 2,
      "unit": "เมตร",
-     "show": "T>=a+h"
+     "show": "sQ>sP&&T>=tq(0)"
     },
     {
      "label": "$\\dfrac{\\Delta s}{\\Delta t}$",
-     "value": "(f(a+h)-f(a))/h",
+     "value": "(sQ-sP)/(tq(0)-tp(0))",
      "digits": 4,
      "unit": "ม./วินาที",
-     "show": "T>=a+h"
+     "show": "sQ>sP&&T>=tq(0)"
     }
    ],
    "table": {
     "show": "tb",
     "cols": [
      {
-      "label": "$\\Delta t$",
-      "value": "h",
+      "label": "$s$ ที่เส้น $Q$",
+      "value": "sP+h",
       "digits": 3
      },
      {
       "label": "$\\Delta s$",
-      "value": "f(a+h)-f(a)",
-      "digits": 6
+      "value": "h",
+      "digits": 3
+     },
+     {
+      "label": "$\\Delta t$",
+      "value": "i_f(sP+h)-tp(0)",
+      "digits": 5
      },
      {
       "label": "$\\dfrac{\\Delta s}{\\Delta t}$",
-      "value": "(f(a+h)-f(a))/h",
+      "value": "h/(i_f(sP+h)-tp(0))",
       "digits": 4
      }
     ],
     "rows": [
+     {
+      "h": 25
+     },
+     {
+      "h": 10
+     },
      {
       "h": 1
      },
@@ -137,21 +150,23 @@
      },
      {
       "h": 0.01
-     },
-     {
-      "h": 0.001
      }
     ]
    },
    "notes": [
     {
-     "show": "T<a",
+     "show": "sQ<=sP",
+     "kind": "bad",
+     "text": "ให้เส้น $Q$ อยู่หลังเส้น $P$ (ค่า $s$ ของ $Q$ มากกว่าของ $P$)"
+    },
+    {
+     "show": "sQ>sP&&T<tp(0)",
      "text": "กด ▶ ให้รถวิ่งผ่านเส้น $P$ และ $Q$"
     },
     {
-     "show": "ex&&T>=a+h&&h<=0.02",
+     "show": "sQ>sP&&T>=tq(0)&&tq(0)-tp(0)<=0.02",
      "kind": "good",
-     "text": "เมื่อเส้น $Q$ อยู่ใกล้เส้น $P$ มาก ความเร็วที่วัดได้เข้าใกล้ $20$ เมตรต่อวินาที คือความเร็วขณะ $t=2$"
+     "text": "เมื่อเส้น $Q$ อยู่ใกล้เส้น $P$ มาก ความเร็วที่วัดได้เข้าใกล้ความเร็วขณะรถผ่านเส้น $P$ ประมาณ ${{d_f(tp(0)):2}}$ เมตรต่อวินาที"
     }
    ]
   },
